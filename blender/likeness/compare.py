@@ -28,8 +28,8 @@ def aim(camera_obj, fitted, view):
     data.sensor_fit = "VERTICAL"
     data.sensor_height = SENSOR_HEIGHT_MM
     data.lens = fitted.fy / view.height * SENSOR_HEIGHT_MM
-    data.shift_x = (fitted.cx - view.width / 2) / view.height
-    data.shift_y = -(fitted.cy - view.height / 2) / view.height
+    data.shift_x = -(fitted.cx - view.width / 2) / view.height
+    data.shift_y = (fitted.cy - view.height / 2) / view.height
 
 
 def render_head(head, fitted, view):

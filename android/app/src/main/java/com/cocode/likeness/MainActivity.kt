@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var status: TextView
     private lateinit var save: Button
     private var useFront = false
+    private var saving = false
 
     private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) bindCamera() else guide.setText(R.string.camera_denied)
@@ -52,10 +53,13 @@ class MainActivity : ComponentActivity() {
         }
         findViewById<Button>(R.id.switch_camera).setOnClickListener {
             useFront = !useFront
-            store.clear()
             bindCamera()
         }
-        findViewById<Button>(R.id.reset).setOnClickListener { store.clear(); render(null, null) }
+        findViewById<Button>(R.id.reset).setOnClickListener {
+            tracker.restart(tracker.lens)
+            store.clear()
+            render(null, null)
+        }
         save.setOnClickListener { saveScan() }
         render(null, null)
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) bindCamera()
@@ -71,6 +75,7 @@ class MainActivity : ComponentActivity() {
     private fun bindCamera() {
         val future = ProcessCameraProvider.getInstance(this)
         future.addListener({
+            if (isDestroyed) return@addListener
             val provider = future.get()
             val frames = ResolutionSelector.Builder()
                 .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
@@ -92,7 +97,8 @@ class MainActivity : ComponentActivity() {
             val selector = if (useFront) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
             provider.unbindAll()
             val camera = provider.bindToLifecycle(this, selector, preview, analysis)
-            tracker.lens = lensOf(camera.cameraInfo)
+            tracker.restart(lensOf(camera.cameraInfo))
+            store.clear()
             render(null, null)
         }, mainExecutor)
     }
@@ -117,17 +123,19 @@ class MainActivity : ComponentActivity() {
         status.text = ScanView.entries.joinToString("   ") {
             getString(if (it in done) R.string.status_done else R.string.status_todo, label(it))
         }
-        save.isEnabled = ScanView.complete(done)
+        save.isEnabled = !saving && ScanView.complete(done)
     }
 
     private fun saveScan() {
+        saving = true
         save.isEnabled = false
         val camera = if (useFront) Constants.CAMERA_FRONT else Constants.CAMERA_BACK
         val captures = store.all()
         thread {
             val uri = runCatching { ScanSaver.save(this, camera, captures) }.getOrNull()
             runOnUiThread {
-                save.isEnabled = true
+                saving = false
+                save.isEnabled = ScanView.complete(store.done())
                 if (uri == null) return@runOnUiThread toast(R.string.save_failed)
                 toast(R.string.saved)
                 startActivity(ScanSaver.shareIntent(uri, getString(R.string.share_title)))

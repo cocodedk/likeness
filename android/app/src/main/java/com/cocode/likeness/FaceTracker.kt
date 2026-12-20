@@ -39,6 +39,15 @@ class FaceTracker(context: Context, private val onFrame: (yaw: Float?, capture: 
     )
     private var lastTimestamp = 0L
     private var closed = false
+    // Results of frames sent before this timestamp belong to a camera or scan that is gone.
+    @Volatile private var since = 0L
+
+    /** Drops results still in flight and takes the lens of the camera now bound (null if unknown). */
+    @Synchronized
+    fun restart(lens: Lens?) {
+        this.lens = lens
+        since = lastTimestamp + 1
+    }
 
     @Synchronized
     override fun analyze(image: ImageProxy) {
@@ -62,6 +71,7 @@ class FaceTracker(context: Context, private val onFrame: (yaw: Float?, capture: 
     }
 
     private fun onResult(result: FaceLandmarkerResult, input: MPImage) {
+        if (result.timestampMs() < since) return
         val face = result.faceLandmarks().firstOrNull()
         val matrix = result.facialTransformationMatrixes().orElse(null)?.firstOrNull()
         if (face == null || matrix == null) return onFrame(null, null)
