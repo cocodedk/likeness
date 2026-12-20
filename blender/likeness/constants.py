@@ -145,7 +145,10 @@ DEFAULT_POSE = "default"
 
 # The proof's comparison picture and the Jev question about it.
 FRONT_VIEW = "front"
-RENDER_HEIGHT = 800
+# Each half of the picture is this many pixels square; at 800 the picture grew past what OpenRouter takes (HTTP 400).
+RENDER_HEIGHT = 560
+# The picture is cut to a square this many times the face landmarks' larger extent, the whole head in it.
+HEAD_BOX_SCALE = 1.6
 RENDER_FILL = (0.4, 0.4, 0.4)
 SENSOR_HEIGHT_MM = 24.0
 COMPARISON_PNG = "{name}-compare.png"
@@ -165,5 +168,9 @@ JEV_FALSE = "The head does not match the photo."
 # distance from grey.
 EYE_TEXTURE_SUFFIX = "brown_eye.png"
 EYE_SATURATION = 0.4
+# The front photo's lids may be lowered (looking down at the phone); the proof lowers the head's to match with
+# MPFB's ARKit blink targets. Per eye: MediaPipe's corner landmarks and (upper, lower) lid pairs.
+BLINK_TARGET = "eyeBlink{eye}"
+EYELIDS = {"Right": ((33, 133), ((161, 163), (157, 154))), "Left": ((263, 362), ((388, 390), (384, 381)))}
 # Under this score a fit needs fixing.
 JEV_PASS = 0.8
