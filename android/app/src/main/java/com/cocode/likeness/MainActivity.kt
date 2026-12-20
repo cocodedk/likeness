@@ -28,7 +28,9 @@ import kotlin.concurrent.thread
 class MainActivity : ComponentActivity() {
     private val store = CaptureStore()
     private val analysisExecutor: ExecutorService = Executors.newSingleThreadExecutor()
-    private lateinit var tracker: FaceTracker
+    private var tracker: FaceTracker? = null
+    // Counts camera binds; a result from an older bind's tracker is dropped on the UI thread.
+    private var generation = 0
     private lateinit var guide: TextView
     private lateinit var live: TextView
     private lateinit var status: TextView
@@ -47,19 +49,11 @@ class MainActivity : ComponentActivity() {
         live = findViewById(R.id.live)
         status = findViewById(R.id.status)
         save = findViewById(R.id.save)
-        tracker = FaceTracker(this) { yaw, capture ->
-            capture?.let(store::offer)
-            runOnUiThread { render(yaw, capture?.view) }
-        }
         findViewById<Button>(R.id.switch_camera).setOnClickListener {
             useFront = !useFront
             bindCamera()
         }
-        findViewById<Button>(R.id.reset).setOnClickListener {
-            tracker.restart(tracker.lens)
-            store.clear()
-            render(null, null)
-        }
+        findViewById<Button>(R.id.reset).setOnClickListener { store.clear(); render(null, null) }
         save.setOnClickListener { saveScan() }
         render(null, null)
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) bindCamera()
@@ -69,7 +63,7 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         super.onDestroy()
         analysisExecutor.shutdown()
-        tracker.close()
+        tracker?.close()
     }
 
     private fun bindCamera() {
@@ -93,12 +87,22 @@ class MainActivity : ComponentActivity() {
                 .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
-            analysis.setAnalyzer(analysisExecutor, tracker)
             val selector = if (useFront) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
-            provider.unbindAll()
-            val camera = provider.bindToLifecycle(this, selector, preview, analysis)
-            tracker.restart(lensOf(camera.cameraInfo))
+            val lens = selector.filter(provider.availableCameraInfos).firstOrNull()?.let(::lensOf)
+            val bound = ++generation
+            tracker?.close()
+            val next = FaceTracker(this, lens) { yaw, capture ->
+                runOnUiThread {
+                    if (bound != generation) return@runOnUiThread
+                    capture?.let(store::offer)
+                    render(yaw, capture?.view)
+                }
+            }
+            tracker = next
             store.clear()
+            analysis.setAnalyzer(analysisExecutor, next)
+            provider.unbindAll()
+            provider.bindToLifecycle(this, selector, preview, analysis)
             render(null, null)
         }, mainExecutor)
     }

@@ -20,12 +20,14 @@ import kotlin.math.max
  * Turns each camera frame upright, runs MediaPipe Face Landmarker on it in live-stream mode, and reports the
  * head yaw (null: no face) and, when the yaw falls in a view's band, a [Capture] of that frame.
  */
-class FaceTracker(context: Context, private val onFrame: (yaw: Float?, capture: Capture?) -> Unit) :
+/** One tracker per bound camera: [lens] is that camera's, for intrinsics; null falls back to the format's
+ * field-of-view estimate. */
+class FaceTracker(
+    context: Context,
+    private val lens: Lens?,
+    private val onFrame: (yaw: Float?, capture: Capture?) -> Unit,
+) :
     ImageAnalysis.Analyzer, AutoCloseable {
-
-    /** The current camera's lens, for intrinsics; null falls back to the format's field-of-view estimate. */
-    @Volatile
-    var lens: Lens? = null
 
     private val landmarker = FaceLandmarker.createFromOptions(
         context,
@@ -39,21 +41,12 @@ class FaceTracker(context: Context, private val onFrame: (yaw: Float?, capture: 
     )
     private var lastTimestamp = 0L
     private var closed = false
-    // Results of frames sent before this timestamp belong to a camera or scan that is gone.
-    @Volatile private var since = 0L
-
-    /** Drops results still in flight and takes the lens of the camera now bound (null if unknown). */
-    @Synchronized
-    fun restart(lens: Lens?) {
-        this.lens = lens
-        since = lastTimestamp + 1
-    }
 
     @Synchronized
     override fun analyze(image: ImageProxy) {
         val upright = image.use { upright(it.toBitmap(), it.imageInfo.rotationDegrees) }
         if (closed) return
-        // Live-stream mode needs strictly increasing timestamps, also across a camera switch.
+        // Live-stream mode needs strictly increasing timestamps.
         lastTimestamp = max(SystemClock.uptimeMillis(), lastTimestamp + 1)
         landmarker.detectAsync(BitmapImageBuilder(upright).build(), lastTimestamp)
     }
@@ -71,7 +64,6 @@ class FaceTracker(context: Context, private val onFrame: (yaw: Float?, capture: 
     }
 
     private fun onResult(result: FaceLandmarkerResult, input: MPImage) {
-        if (result.timestampMs() < since) return
         val face = result.faceLandmarks().firstOrNull()
         val matrix = result.facialTransformationMatrixes().orElse(null)?.firstOrNull()
         if (face == null || matrix == null) return onFrame(null, null)
