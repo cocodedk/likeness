@@ -47,8 +47,10 @@ OPENGL_TO_OPENCV = (1.0, -1.0, -1.0)
 FIT_ROUNDS = 8
 CAMERA_STEPS = 10
 WEIGHT_SWEEPS = 200
-# Ridge on the weights, against the squared error in normalised image units summed over the landmarks.
-REGULARISER = 1e-5
+# Ridge on the weights, against the squared error in normalised image units summed over the landmarks: the
+# strongest that still lets the synthetic scan's weights back out; on the real scan it lowers the held-out views'
+# error and keeps the weights off their bounds.
+REGULARISER = 1e-4
 # A landmark counts in a view when its vertex's normal turns at least this much toward the camera (cosine).
 FACING = 0.0
 # Weights smaller than this are left out of the result.
@@ -159,5 +161,9 @@ JEV_PROMPT = ("Picture A shows a rendered head on the left and a photo of a face
               "Does the head match the photo's face shape, nose, eyes and jaw?")
 JEV_TRUE = "The head matches the photo's face shape, nose, eyes and jaw."
 JEV_FALSE = "The head does not match the photo."
+# MPFB's brown eyes (the landmark map's) look red in the flat render; their colours keep this much of their
+# distance from grey.
+EYE_TEXTURE_SUFFIX = "brown_eye.png"
+EYE_SATURATION = 0.4
 # Under this score a fit needs fixing.
 JEV_PASS = 0.8

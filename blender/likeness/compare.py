@@ -9,10 +9,13 @@ from mathutils import Matrix
 
 from likeness import map_render, pixels, scan, views
 from likeness.constants import (
+    EYE_SATURATION,
+    EYE_TEXTURE_SUFFIX,
     FRONT_VIEW,
     OPENGL_TO_OPENCV,
     RENDER_FILL,
     RENDER_HEIGHT,
+    RGB,
     SENSOR_HEIGHT_MM,
     XYZ,
 )
@@ -32,9 +35,22 @@ def aim(camera_obj, fitted, view):
     data.shift_y = (fitted.cy - view.height / 2) / view.height
 
 
+def calm_eyes():
+    """MPFB's brown eye texture reads as red in a flat render: pull its colours toward their own grey."""
+    for image in bpy.data.images:
+        if image.filepath.endswith(EYE_TEXTURE_SUFFIX):
+            rgba = np.empty(len(image.pixels), np.float32)
+            image.pixels.foreach_get(rgba)
+            rgba = rgba.reshape(-1, pixels.CHANNELS)
+            grey = rgba[:, :RGB].mean(axis=1, keepdims=True)
+            rgba[:, :RGB] = grey + EYE_SATURATION * (rgba[:, :RGB] - grey)
+            image.pixels.foreach_set(rgba.ravel())
+
+
 def render_head(head, fitted, view):
     """(RENDER_HEIGHT, width, 3) the textured head and its eyes, seen as the photo saw the face."""
     camera_obj = map_render.stage(head)
+    calm_eyes()
     scene = bpy.context.scene
     scene.display.shading.light = "FLAT"
     scene.display.shading.color_type = "TEXTURE"
