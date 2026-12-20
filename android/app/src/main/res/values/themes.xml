@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Likeness" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/done_fill</item>
+        <item name="colorOnPrimary">@color/on_done</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <!-- Progress chips; their outline and fill are set in code from how far the scan is. -->
+    <style name="Chip">
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="Chip.Big">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="Chip.Small">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

@@ -30,12 +30,11 @@ class ScanViewTest {
         assertNull(ScanView.forYaw(-40f))
     }
 
-    @Test fun guideAsksRequiredViewsFirstThenOptional() {
+    @Test fun guideAsksOnlyRequiredViews() {
         assertEquals(ScanView.FRONT, ScanView.next(emptySet()))
         assertEquals(ScanView.RIGHT, ScanView.next(setOf(ScanView.FRONT, ScanView.LEFT)))
-        val required = setOf(ScanView.FRONT, ScanView.LEFT, ScanView.RIGHT)
-        assertEquals(ScanView.THREE_QUARTER_LEFT, ScanView.next(required))
-        assertNull(ScanView.next(ScanView.entries.toSet()))
+        assertNull(ScanView.next(setOf(ScanView.FRONT, ScanView.LEFT, ScanView.RIGHT)))
+        assertEquals(3, ScanView.REQUIRED_COUNT)
     }
 
     @Test fun completeNeedsOnlyRequiredViews() {

@@ -55,5 +55,6 @@ dependencies {
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
     implementation(libs.mediapipe.tasks.vision)
+    implementation(libs.material)
     testImplementation(libs.junit)
 }

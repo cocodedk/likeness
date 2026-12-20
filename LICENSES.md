@@ -11,6 +11,8 @@ Likeness itself is licensed MITNC-1.0 (see `LICENSE`). It uses the following wor
   Project, Apache License 2.0.
 - **AndroidX Activity** (`androidx.activity:activity-ktx`) and the AndroidX libraries they bring in, The Android
   Open Source Project, Apache License 2.0.
+- **Material Components for Android** (`com.google.android.material:material`), Google, Apache License 2.0: the
+  dark Material 3 theme and the scanner's buttons.
 - **Kotlin standard library**, JetBrains, Apache License 2.0.
 - **Gradle wrapper** (`gradlew`, `gradle-wrapper.jar`), Gradle Inc., Apache License 2.0.
 - **JUnit 4** (tests only, not shipped), Eclipse Public License 1.0.
