@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+# Fetched by the downloadFaceModel task, never committed.
+app/src/main/assets/face_landmarker.task

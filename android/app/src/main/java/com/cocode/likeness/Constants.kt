@@ -1,0 +1,38 @@
+package com.cocode.likeness
+
+/** Every meaningful number and string of the scanner, defined once. */
+object Constants {
+    // scan.json, per docs/scan-format.md
+    const val SCAN_FORMAT_VERSION = 1
+    const val SCAN_JSON_NAME = "scan.json"
+    const val IMAGE_EXTENSION = ".jpg"
+    const val CAMERA_BACK = "back"
+    const val CAMERA_FRONT = "front"
+    const val POSE_SIZE = 4
+
+    // Head yaw bands (degrees, absolute) that count as each view; between bands no view is taken.
+    const val FRONT_MAX_YAW = 10f
+    const val THREE_QUARTER_MIN_YAW = 30f
+    const val THREE_QUARTER_MAX_YAW = 50f
+    const val PROFILE_MIN_YAW = 65f
+
+    // Intrinsics fallback when the camera reports no focal length.
+    const val FALLBACK_VERTICAL_FOV_DEGREES = 65.0
+
+    // Camera frames fed to the landmarker and kept as photos (4:3, the sensor's full view).
+    const val ANALYSIS_WIDTH = 1920
+    const val ANALYSIS_HEIGHT = 1440
+    const val JPEG_QUALITY = 95
+
+    // Saved file
+    const val SCAN_FILE_PREFIX = "likeness-scan-"
+    const val SCAN_FILE_TIME_PATTERN = "yyyyMMdd-HHmmss"
+    const val ZIP_EXTENSION = ".zip"
+    const val ZIP_MIME = "application/zip"
+
+    // Grey value weights (ITU-R BT.601 luma).
+    const val LUMA_RED = 299
+    const val LUMA_GREEN = 587
+    const val LUMA_BLUE = 114
+    const val LUMA_DIVISOR = 1000
+}
