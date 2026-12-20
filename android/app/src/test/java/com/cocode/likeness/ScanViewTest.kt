@@ -27,7 +27,7 @@ class ScanViewTest {
 
     @Test fun betweenBandsIsNoView() {
         assertNull(ScanView.forYaw(20f))
-        assertNull(ScanView.forYaw(-58f))
+        assertNull(ScanView.forYaw(-45f))
     }
 
     @Test fun guideAsksRequiredViewsFirstThenOptional() {

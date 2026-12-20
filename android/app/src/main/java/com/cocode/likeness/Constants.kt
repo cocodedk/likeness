@@ -12,9 +12,9 @@ object Constants {
 
     // Head yaw bands (degrees, absolute) that count as each view; between bands no view is taken.
     const val FRONT_MAX_YAW = 10f
-    const val THREE_QUARTER_MIN_YAW = 30f
-    const val THREE_QUARTER_MAX_YAW = 50f
-    const val PROFILE_MIN_YAW = 65f
+    const val THREE_QUARTER_MIN_YAW = 25f
+    const val THREE_QUARTER_MAX_YAW = 40f
+    const val PROFILE_MIN_YAW = 50f
 
     // Intrinsics fallback when the camera reports no focal length.
     const val FALLBACK_VERTICAL_FOV_DEGREES = 65.0
