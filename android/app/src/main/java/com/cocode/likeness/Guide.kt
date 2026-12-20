@@ -12,7 +12,6 @@ enum class ChipLook { TODO, NEXT, DONE }
  */
 data class Guide(
     val target: ScanView?,
-    val step: Int,
     val instruction: Int,
     val hint: Int,
     val tone: Tone,
@@ -22,13 +21,12 @@ data class Guide(
         /** Derives the screen from the views [done], the head [yaw] (null: no face) and the camera in use. */
         fun of(done: Set<ScanView>, yaw: Float?, front: Boolean, denied: Boolean = false): Guide {
             val target = ScanView.next(done)
-            val step = minOf(done.count { it.required } + 1, ScanView.REQUIRED_COUNT)
             val instruction = when {
                 denied -> R.string.do_camera
                 target == null -> R.string.do_done
                 else -> instructionFor(target)
             }
-            return Guide(target, step, instruction, hint(target, yaw, denied), tone(done, yaw), arrow(target, yaw, front))
+            return Guide(target, instruction, hint(target, yaw, denied), tone(done, yaw), arrow(target, yaw, front))
         }
 
         /** The camera's screen direction: +1 when a left-cheek turn moves the nose to the screen's right. */

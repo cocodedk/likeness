@@ -19,22 +19,15 @@ object Constants {
     const val THREE_QUARTER_MAX_YAW = 35f
     const val PROFILE_MIN_YAW = 45f
 
-    // Scan screen, read at arm's length: the turn meter's yaw range (degrees each side) and the flash on a view taken.
-    const val METER_RANGE_DEG = 70f
+    // Scan screen: the oval's flash on a view taken (ms).
     const val FLASH_MS = 250L
     // Scan screen sizes (dp) for the views drawn in code.
-    const val BORDER_DP = 12f
-    const val BORDER_FLASH_DP = 24f
     const val OVAL_STROKE_DP = 6f
-    const val OVAL_INSET_DP = 24f
+    const val OVAL_INSET_DP = 40f
     const val OVAL_WIDTH_PER_HEIGHT = 0.75f
-    const val METER_TRACK_DP = 16f
-    const val METER_BAND_DP = 32f
-    const val METER_MARKER_DP = 10f
-    const val METER_OUTLINE_DP = 2f
-    const val CHIP_CORNER_DP = 36f
-    const val CHIP_STROKE_DP = 3f
-    const val CHIP_NEXT_STROKE_DP = 5f
+    const val CHIP_CORNER_DP = 20f
+    const val CHIP_STROKE_DP = 2f
+    const val CHIP_NEXT_STROKE_DP = 3f
 
     // Intrinsics fallback when the camera reports no focal length.
     const val FALLBACK_VERTICAL_FOV_DEGREES = 65.0

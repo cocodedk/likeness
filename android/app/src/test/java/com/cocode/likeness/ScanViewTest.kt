@@ -34,7 +34,6 @@ class ScanViewTest {
         assertEquals(ScanView.FRONT, ScanView.next(emptySet()))
         assertEquals(ScanView.RIGHT, ScanView.next(setOf(ScanView.FRONT, ScanView.LEFT)))
         assertNull(ScanView.next(setOf(ScanView.FRONT, ScanView.LEFT, ScanView.RIGHT)))
-        assertEquals(3, ScanView.REQUIRED_COUNT)
     }
 
     @Test fun completeNeedsOnlyRequiredViews() {

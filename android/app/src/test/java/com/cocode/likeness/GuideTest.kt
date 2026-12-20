@@ -10,15 +10,12 @@ class GuideTest {
     private val frontLeft = setOf(ScanView.FRONT, ScanView.LEFT)
     private val required = setOf(ScanView.FRONT, ScanView.LEFT, ScanView.RIGHT)
 
-    @Test fun stepsFollowTheRequiredViews() {
-        assertEquals(1, Guide.of(none, null, true).step)
+    @Test fun instructionsFollowTheRequiredViews() {
         assertEquals(R.string.do_front, Guide.of(none, null, true).instruction)
-        assertEquals(2, Guide.of(front + ScanView.THREE_QUARTER_LEFT, null, true).step)
         assertEquals(R.string.do_left, Guide.of(front, null, true).instruction)
         assertEquals(R.string.do_right, Guide.of(frontLeft, null, true).instruction)
         val done = Guide.of(required, 0f, true)
         assertNull(done.target)
-        assertEquals(ScanView.REQUIRED_COUNT, done.step)
         assertEquals(R.string.do_done, done.instruction)
         assertEquals(R.string.hint_done, done.hint)
         assertEquals(0, done.arrow)

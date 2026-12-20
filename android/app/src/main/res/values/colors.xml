@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- One colour per moment, big enough to catch from the corner of the eye. -->
+    <!-- One colour per moment, on the oval and the hint. -->
     <color name="state_no_face">#FFFF5252</color>
     <color name="state_turning">#FFFFD600</color>
     <color name="state_taking">#FF00E676</color>
     <color name="done_fill">#FF00E676</color>
     <color name="on_done">#FF000000</color>
-    <color name="card_bg">#E6000000</color>
-    <color name="scrim">#8C000000</color>
+    <color name="scrim">#59000000</color>
+    <color name="shadow">#CC000000</color>
+    <color name="chip_bg">#66000000</color>
     <color name="text_main">#FFFFFFFF</color>
-    <color name="text_soft">#FFBDBDBD</color>
-    <color name="chip_todo_stroke">#FFFFFFFF</color>
-    <color name="meter_track">#33FFFFFF</color>
-    <color name="meter_marker">#FFFFFFFF</color>
-    <color name="meter_outline">#FF000000</color>
-    <color name="band_todo">#40FFFFFF</color>
-    <color name="band_optional">#1FFFFFFF</color>
+    <color name="chip_todo_stroke">#B3FFFFFF</color>
     <color name="flash">#99FFFFFF</color>
     <color name="surface">#FF121212</color>
 </resources>

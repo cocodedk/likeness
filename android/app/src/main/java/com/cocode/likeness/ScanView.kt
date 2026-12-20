@@ -26,8 +26,6 @@ enum class ScanView(val jsonName: String, val required: Boolean) {
         }
 
     companion object {
-        /** How many views a scan needs before it can be saved. */
-        val REQUIRED_COUNT = entries.count { it.required }
 
         /** The view a head yaw counts as, or null between bands. */
         fun forYaw(yawDegrees: Float): ScanView? = entries.firstOrNull { yawDegrees in it.band }
