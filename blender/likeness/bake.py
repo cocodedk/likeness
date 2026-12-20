@@ -1,7 +1,8 @@
 """Bake the scan's photos onto the fitted head's UV texture.
 
 Each photo is projected through its fitted camera onto the head's texels, weighted by how squarely the surface
-faces that camera (the front photo first, then the profiles) and by whether anything hides it. The weighted
+faces that camera (the front photo first, then the profiles) and by whether anything hides it, each photo brought to
+the same exposure first. The weighted
 colours are feathered so the seams between photos blend, and what no photo saw squarely fades to the skin colour:
 the median of the photos' colour on the cheeks.
 """
@@ -56,11 +57,12 @@ def bake(scan, head_obj, fit_result, out_png_path):
     fit_result.weights as shape keys: the head is baked as it is."""
     surface = texels.surface(head_obj, TEXTURE_SIZE)
     total = np.zeros((TEXTURE_SIZE, TEXTURE_SIZE, RGB + 1), np.float32)
+    gains = views.gains(scan)
     for name, view in scan.views.items():
         camera = fit_result.cameras[name]
         weight = views.weights(view, camera, surface)
         layer = np.zeros((TEXTURE_SIZE * TEXTURE_SIZE, RGB + 1), np.float32)
-        layer[surface.flat, :RGB] = views.colours(view, camera, surface.points) * weight[:, None]
+        layer[surface.flat, :RGB] = views.colours(view, camera, surface.points) * gains[name] * weight[:, None]
         layer[surface.flat, RGB] = weight
         total += feather(layer.reshape(TEXTURE_SIZE, TEXTURE_SIZE, RGB + 1))
     photo = total[:, :, :RGB] / np.maximum(total[:, :, RGB:], NO_WEIGHT)

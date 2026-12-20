@@ -4,7 +4,14 @@ the photo's colour where the camera sees it."""
 import numpy as np
 
 from likeness import camera as cameras
-from likeness.constants import DEPTH_CELL, DEPTH_TOLERANCE, FACING_POWER, VIEW_PRIORITY
+from likeness.constants import (
+    DEPTH_CELL,
+    DEPTH_TOLERANCE,
+    FACE_MESH_LANDMARKS,
+    FACING_POWER,
+    NO_WEIGHT,
+    VIEW_PRIORITY,
+)
 
 
 def origin(camera):
@@ -49,3 +56,18 @@ def colours(view, camera, points):
     top = image[y0, x0] * (1 - fx) + image[y0, x0 + 1] * fx
     bottom = image[y0 + 1, x0] * (1 - fx) + image[y0 + 1, x0 + 1] * fx
     return top * (1 - fy) + bottom * fy
+
+
+def exposure(view):
+    """The photo's mean brightness inside its face landmarks' box."""
+    box = view.landmarks[:FACE_MESH_LANDMARKS, :2] * (view.width, view.height)
+    (left, top), (right, bottom) = box.min(axis=0).astype(int), box.max(axis=0).astype(int)
+    return float(view.image[top:bottom + 1, left:right + 1].mean())
+
+
+def gains(scan):
+    """Per view, the factor that brings its exposure to the views' median: a phone exposes each photo on its own,
+    and a dark photo would leave a dark patch in the texture."""
+    levels = {name: exposure(view) for name, view in scan.views.items()}
+    middle = np.median(list(levels.values()))
+    return {name: middle / max(level, NO_WEIGHT) for name, level in levels.items()}

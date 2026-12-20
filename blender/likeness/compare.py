@@ -71,5 +71,6 @@ def side_by_side(built, out_png_path):
     """Write the head on the left and the scan's front photo on the right, the same size, to one PNG."""
     view = built.scan.views[FRONT_VIEW]
     head = render_head(built.head, built.fit.cameras[FRONT_VIEW], view)
-    photo = pixels.resize(view.image, head.shape[1], head.shape[0])
+    photo = np.minimum(view.image * views.gains(built.scan)[FRONT_VIEW], 1.0)  # at the texture's exposure
+    photo = pixels.resize(photo, head.shape[1], head.shape[0])
     pixels.write_png(out_png_path, np.hstack([head, photo]))
