@@ -20,8 +20,8 @@ class ScanViewTest {
     }
 
     @Test fun halfwayIsThreeQuarter() {
-        assertEquals(ScanView.THREE_QUARTER_LEFT, ScanView.forYaw(40f))
-        assertEquals(ScanView.THREE_QUARTER_RIGHT, ScanView.forYaw(-40f))
+        assertEquals(ScanView.THREE_QUARTER_LEFT, ScanView.forYaw(30f))
+        assertEquals(ScanView.THREE_QUARTER_RIGHT, ScanView.forYaw(-30f))
         assertEquals(ScanView.THREE_QUARTER_RIGHT, ScanView.forYaw(-Constants.THREE_QUARTER_MIN_YAW))
     }
 
