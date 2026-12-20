@@ -51,6 +51,11 @@ WEIGHT_SWEEPS = 200
 # strongest that still lets the synthetic scan's weights back out; on the real scan it lowers the held-out views'
 # error and keeps the weights off their bounds.
 REGULARISER = 1e-4
+# No landmark lies above the hairline, so the skull's width shows only in the temples' few landmarks (MediaPipe's
+# face outline from the brow up to the ears); their squared error counts this many times, or the dense eye and lip
+# landmarks outvote them and the head comes out too narrow on top.
+CRANIUM_LANDMARKS = (54, 284, 21, 251, 103, 332, 162, 389)
+CRANIUM_STRESS = 10.0
 # A landmark counts in a view when its vertex's normal turns at least this much toward the camera (cosine).
 FACING = 0.0
 # Weights smaller than this are left out of the result.

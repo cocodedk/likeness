@@ -1,7 +1,8 @@
 """Fit MPFB's face targets to a scan's landmarks: a camera per view and one shared set of weights, in turns.
 
 Each round (a) places every view's camera against the head as it now is (camera.refine), then (b) solves the
-weights by bounded linear least squares on the landmarks, linearised at the current head, with a small ridge.
+weights by bounded linear least squares on the landmarks, linearised at the current head, with a small ridge. The
+temples' landmarks weigh more: they are all that tells how wide the skull above them is.
 """
 
 import json
@@ -15,6 +16,8 @@ from likeness.camera import (
     project,  # also fit.project(camera, verts), part of the interface
 )
 from likeness.constants import (
+    CRANIUM_LANDMARKS,
+    CRANIUM_STRESS,
     FACING,
     FIT_ROUNDS,
     LANDMARK_MAP_PATH,
@@ -57,12 +60,14 @@ def facing(camera, points, normals):
     return (turned * -seen).sum(axis=1) / np.linalg.norm(seen, axis=1) > FACING
 
 
-def weight_rows(camera, points, deltas, seen, weights, shown):
-    """One view's linearised equations for the weights, in normalised image units: (rows, right-hand side)."""
+def weight_rows(camera, points, deltas, seen, weights, shown, stress):
+    """One view's linearised equations for the weights, in normalised image units, each landmark's scaled by the
+    square root of its stress: (rows, right-hand side)."""
     jacobian = cameras.projection_jacobian(camera, cameras.to_camera(camera, points))[shown]
     moved = np.einsum("nij,jl,knl->nik", jacobian, camera.rotation, deltas[:, shown])
-    rows = moved.reshape(-1, len(weights)) / camera.fx
-    residual = (seen - project(camera, points))[shown].reshape(-1) / camera.fx
+    scale = np.repeat(np.sqrt(stress[shown]), 2)[:, None] / camera.fx
+    rows = moved.reshape(-1, len(weights)) * scale
+    residual = (seen - project(camera, points))[shown].reshape(-1) * scale[:, 0]
     return rows, residual + rows @ weights
 
 
@@ -75,6 +80,7 @@ def fit(scan, head_obj):
     weights = np.zeros(len(face.positive))
     placed = {name: cameras.start(view, base, seen[name]) for name, view in scan.views.items()}
     highest = np.full(len(weights), WEIGHT_LIMIT)
+    stress = np.where(np.isin(marks, CRANIUM_LANDMARKS), CRANIUM_STRESS, 1.0)
     for _ in range(FIT_ROUNDS):
         deltas = face.deltas(weights)
         points = base + np.einsum("k,kmx->mx", weights, deltas)
@@ -82,7 +88,8 @@ def fit(scan, head_obj):
         for name in scan.views:
             shown = facing(placed[name], points, normals)
             placed[name] = cameras.refine(placed[name], points[shown], seen[name][shown])
-            view_rows, view_right = weight_rows(placed[name], points, deltas, seen[name], weights, shown)
+            view_rows, view_right = weight_rows(placed[name], points, deltas, seen[name], weights, shown,
+                                                   stress)
             rows.append(view_rows)
             right.append(view_right)
         weights = box_ridge(np.vstack(rows), np.concatenate(right), face.lowest, highest, REGULARISER,
