@@ -115,18 +115,24 @@ class MainActivity : ComponentActivity() {
         return if (focal == null || sensor == null) null else Lens(focal, sensor.width, sensor.height)
     }
 
-    private fun render(yaw: Float?) = screen.render(store.done(), yaw, useFront, denied, saving)
+    // The last head turn seen, so a refresh for the Save button does not read as "no face".
+    private var lastYaw: Float? = null
+
+    private fun render(yaw: Float? = lastYaw) {
+        lastYaw = yaw
+        screen.render(store.done(), yaw, useFront, denied, saving)
+    }
 
     private fun saveScan() {
         saving = true
-        render(null)
+        render()
         val camera = if (useFront) Constants.CAMERA_FRONT else Constants.CAMERA_BACK
         val captures = store.all()
         thread {
             val uri = runCatching { ScanSaver.save(this, camera, captures) }.getOrNull()
             runOnUiThread {
                 saving = false
-                render(null)
+                render()
                 if (uri == null) return@runOnUiThread toast(R.string.save_failed)
                 toast(R.string.saved)
                 startActivity(ScanSaver.shareIntent(uri, getString(R.string.share_title)))

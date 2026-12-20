@@ -34,14 +34,16 @@ class TurnMeter(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             bar(canvas, view.band.start, view.band.endInclusive, Constants.METER_BAND_DP, bandColour(view))
         }
         val now = yaw ?: return
-        val x = xOf(now)
-        val half = Constants.METER_MARKER_DP * density / 2
-        box.set(x - half, 0f, x + half, height.toFloat())
+        val outline = Constants.METER_OUTLINE_DP * density
+        // Kept inside the view, outline included, so a full profile turn does not clip the marker.
+        val half = Constants.METER_MARKER_DP * density / 2 + outline / 2
+        val x = xOf(now).coerceIn(half, width - half)
+        box.set(x - half + outline / 2, outline / 2, x + half - outline / 2, height - outline / 2)
         paint.style = Paint.Style.FILL
         paint.color = context.getColor(R.color.meter_marker)
         canvas.drawRect(box, paint)
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = Constants.METER_OUTLINE_DP * density
+        paint.strokeWidth = outline
         paint.color = context.getColor(R.color.meter_outline)
         canvas.drawRect(box, paint)
     }
