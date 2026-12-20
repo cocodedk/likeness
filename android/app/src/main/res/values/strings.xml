@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Likeness Scanner</string>
-    <string name="guide_front">Look straight at the camera.</string>
-    <string name="guide_left">Turn your head to your right until your left cheek faces the camera.</string>
-    <string name="guide_right">Turn your head to your left until your right cheek faces the camera.</string>
-    <string name="guide_three_quarter_left">Optional: turn your head halfway to your right.</string>
-    <string name="guide_three_quarter_right">Optional: turn your head halfway to your left.</string>
-    <string name="guide_done">All views taken. Save the scan, or take them again.</string>
-    <string name="live_no_face">No face found. Keep the whole face in view.</string>
-    <string name="live_between">Head turned %1$.0f°: turn a little more or less.</string>
+    <string name="guide_front">Face the camera straight on.</string>
+    <string name="guide_left">Turn the head until the left cheek faces the camera.</string>
+    <string name="guide_right">Turn the head until the right cheek faces the camera.</string>
+    <string name="guide_three_quarter_left">Optional: turn the head halfway, left cheek toward the camera.</string>
+    <string name="guide_three_quarter_right">Optional: turn the head halfway, right cheek toward the camera.</string>
+    <string name="guide_done">All views are taken. Tap Save to keep the scan, or Start over to take them again.</string>
+    <string name="live_no_face">No face found. Keep the whole face inside the picture.</string>
+    <string name="live_between">Head turned %1$.0f°. Turn it a little more or a little less.</string>
     <string name="live_view">Head turned %1$.0f°: taking %2$s.</string>
     <string name="status_done">%1$s ✓</string>
     <string name="status_todo">%1$s ·</string>
@@ -18,5 +18,5 @@
     <string name="saved">Scan saved to Downloads.</string>
     <string name="save_failed">The scan could not be saved.</string>
     <string name="share_title">Share scan</string>
-    <string name="camera_denied">The scanner needs the camera. Allow it in the phone\'s settings.</string>
+    <string name="camera_denied">The scanner needs the camera to work. Allow camera access for Likeness Scanner in the phone\'s Settings.</string>
 </resources>
