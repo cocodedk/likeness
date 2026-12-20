@@ -160,15 +160,16 @@ COMPARISON_PNG = "{name}-compare.png"
 SCORE_JSON = "{name}-score.json"
 JEV_SCRIPT = Path.home() / ".claude" / "skills" / "jev-decisions" / "scripts" / "jev.py"
 JEV_PYTHON = "python3"
-JEV_MODEL = "~typesafe/jev-latest"
+# The paid decider: on two identical rendered heads it answers 0.83 against Jev's 0.64 (2026-12-20).
+JEV_MODEL = "~perplexity/pplx-decider-latest"
 # Exit 2 only says the answer is below the skill's own confidence bar; the score is still there.
 JEV_USABLE_EXITS = (0, 2)
 JEV_IMAGE_REF = "img-1"
 JEV_QUESTION = "match"
-JEV_PROMPT = ("Picture A shows a rendered head on the left and a photo of a face on the right. "
-              "Does the head match the photo's face shape, nose, eyes and jaw?")
-JEV_TRUE = "The head matches the photo's face shape, nose, eyes and jaw."
-JEV_FALSE = "The head does not match the photo."
+# Neutral wording: calling one half "a photo" made the model reject even identical heads.
+JEV_PROMPT = "Picture A shows two faces side by side. Compare their face shape, nose, eyes and jaw."
+JEV_TRUE = "The two faces have the same face shape, nose, eyes and jaw."
+JEV_FALSE = "The two faces differ in face shape, nose, eyes or jaw."
 # MPFB's brown eyes (the landmark map's) look red in the flat render; their colours keep this much of their
 # distance from grey.
 EYE_TEXTURE_SUFFIX = "brown_eye.png"
@@ -177,5 +178,5 @@ EYE_SATURATION = 0.4
 # MPFB's ARKit blink targets. Per eye: MediaPipe's corner landmarks and (upper, lower) lid pairs.
 BLINK_TARGET = "eyeBlink{eye}"
 EYELIDS = {"Right": ((33, 133), ((161, 163), (157, 154))), "Left": ((263, 362), ((388, 390), (384, 381)))}
-# Under this score a fit needs fixing.
-JEV_PASS = 0.8
+# Under this score a fit needs fixing; a perfect match scores about 0.83 (owner, 2026-12-20).
+JEV_PASS = 0.7
