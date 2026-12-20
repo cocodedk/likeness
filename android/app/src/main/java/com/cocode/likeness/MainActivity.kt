@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraCharacteristics
 import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.util.Size
 import android.widget.Button
 import android.widget.TextView
@@ -94,7 +96,9 @@ class MainActivity : ComponentActivity() {
             val next = FaceTracker(this, lens) { yaw, capture ->
                 runOnUiThread {
                     if (bound != generation) return@runOnUiThread
+                    val before = store.done()
                     capture?.let(store::offer)
+                    buzz(before, store.done())
                     render(yaw, capture?.view)
                 }
             }
@@ -145,6 +149,17 @@ class MainActivity : ComponentActivity() {
                 startActivity(ScanSaver.shareIntent(uri, getString(R.string.share_title)))
             }
         }
+    }
+
+    /** Tells by touch what the screen shows, for the profile turns where the screen is out of sight. */
+    private fun buzz(before: Set<ScanView>, after: Set<ScanView>) {
+        val ms = when {
+            ScanView.complete(after) && !ScanView.complete(before) -> Constants.BUZZ_COMPLETE_MS
+            after.size > before.size -> Constants.BUZZ_VIEW_MS
+            else -> return
+        }
+        getSystemService(Vibrator::class.java)
+            ?.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE))
     }
 
     private fun toast(text: Int) = Toast.makeText(this, text, Toast.LENGTH_SHORT).show()

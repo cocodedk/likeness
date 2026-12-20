@@ -12,6 +12,9 @@ object Constants {
 
     // Head yaw bands (degrees, absolute) that count as each view; between bands no view is taken.
     const val FRONT_MAX_YAW = 10f
+    // Buzz lengths (ms): a view taken, and every required view taken (Save ready); felt when the screen is out of sight.
+    const val BUZZ_VIEW_MS = 80L
+    const val BUZZ_COMPLETE_MS = 600L
     const val THREE_QUARTER_MIN_YAW = 20f
     const val THREE_QUARTER_MAX_YAW = 35f
     const val PROFILE_MIN_YAW = 45f
