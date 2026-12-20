@@ -17,7 +17,8 @@ Needs Blender 5.3 with the MPFB2 extension (`bl_ext.blender_org.mpfb`). A scan i
   renders the head beside the front photo, asks Jev (`~typesafe/jev-latest`, through OpenRouter, so it needs
   `OPENROUTER_API_KEY`) whether they match and records the score, then poses the head in the default pose and three
   of the comic's expressions. Output goes to `~/likeness-data/proof/<scan>/`. The comparison picture, a real face,
-  is sent to OpenRouter for the question.
+  is sent to OpenRouter for the question: it is the one picture that leaves the machine, so run the proof only on
+  people who agreed to that.
 - **Tests:** `blender --background --factory-startup --python-exit-code 1 --python blender/tests/test_<name>.py` for
   `fit`, `scan`, `bake`, `build` and `proof`. The landmark map needs a Python 3.12 venv with MediaPipe, see
   `blender/likeness/detect.py`; the tests do not.
