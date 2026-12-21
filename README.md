@@ -9,6 +9,10 @@ Needs Blender 5.3 with the MPFB2 extension (`bl_ext.blender_org.mpfb`). A scan i
 - **Command line:** `blender --background --python-exit-code 1 --python blender/cli.py -- scan.zip name out_dir`
   fits a head to the scan and writes `name.json` (target weights, the shape of the comic's `DETAILS`), `face.png`
   (the baked skin texture) and `name.blend` (the head, linkable as a library) into `out_dir`.
+- **For a comic character:** add `--macro macro.json`, the character's MPFB macro dict (gender, age, muscle, weight,
+  proportions, height, race), so the face is fitted on that character's body. Unjudgeable reads `name.json` from
+  its `comic/blender/likeness/<Name>.json` and adds it to the character's `DETAILS`; it uses its own flat skin
+  inks, so `face.png` is not used there.
 - **Add-on panel:** link `blender/likeness` into Blender's add-ons folder
   (`ln -s "$PWD/blender/likeness" ~/.config/blender/5.3/scripts/addons/likeness`), enable "Likeness: face from scan",
   then in the 3D view sidebar (N) open the Likeness tab, "Face from scan": pick the scan, name the head, press Build.

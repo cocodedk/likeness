@@ -29,11 +29,12 @@ class Built:
     fit: fit.Fit
 
 
-def new_human():
-    """MPFB's default human in the current scene, which is left as it is."""
+def new_human(macro=None):
+    """An MPFB human in the current scene, which is left as it is: on macro's body settings (MPFB's macro dict:
+    gender, age, muscle, weight, proportions, height and race), or on MPFB's defaults without one."""
     mesh.enable_mpfb()
     from bl_ext.blender_org.mpfb.services import HumanService
-    return HumanService.create_human()
+    return HumanService.create_human(macro_detail_dict=macro)
 
 
 def shape(head, weights):
@@ -57,11 +58,13 @@ def dress(head, face_png):
     head.data.materials.append(material)
 
 
-def build(scan_path, name, out_dir):
+def build(scan_path, name, out_dir, macro=None):
+    """The face is fitted on top of macro's body settings, so a comic character built on the same macro dict and
+    then name.json's weights gets the scanned face."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     scan = scans.load(scan_path)
-    head = new_human()
+    head = new_human(macro)
     head.name = name
     result = fit.fit(scan, head)
     shape(head, result.weights)

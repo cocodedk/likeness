@@ -22,6 +22,8 @@ SKIN = (0.8, 0.6, 0.5)
 WEIGHT_TOLERANCE = 0.1
 # The photos went through JPEG on their way into the scan.
 COLOUR_TOLERANCE = 0.05
+# Blender keeps the macro sliders as 32-bit floats.
+MACRO_TOLERANCE = 1e-6
 
 
 def write_scan(folder):
@@ -74,6 +76,15 @@ def test_the_panel_builds_a_head():
             raise AssertionError("the panel built a head without a scan")
     likeness.unregister()
     assert not hasattr(bpy.types.Scene, "likeness_scan") and not hasattr(bpy.types, "LIKENESS_OT_build")
+
+
+def test_a_head_takes_the_characters_body_settings():
+    from likeness import build
+    character = {"gender": 1.0, "age": 0.71, "race": {"caucasian": 0.85, "asian": 0.1, "african": 0.05}}
+    head = build.new_human(character)  # enables MPFB, which must come before importing from it
+    from bl_ext.blender_org.mpfb.entities.objectproperties import HumanObjectProperties
+    age = HumanObjectProperties.get_value("age", entity_reference=head)
+    assert abs(age - character["age"]) < MACRO_TOLERANCE, age
 
 
 def main():
