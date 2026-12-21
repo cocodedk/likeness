@@ -84,7 +84,9 @@ class MainActivity : ComponentActivity() {
                 .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
-            val selector = if (useFront) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
+            // A phone with one camera only keeps that one, whichever was asked for.
+            if (!provider.hasCamera(selectorFor(useFront))) useFront = !useFront
+            val selector = selectorFor(useFront)
             val lens = selector.filter(provider.availableCameraInfos).firstOrNull()?.let(::lensOf)
             val bound = ++generation
             tracker?.close()
@@ -98,6 +100,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             tracker = next
+            boundFront = useFront
             store.clear()
             analysis.setAnalyzer(analysisExecutor, next)
             provider.unbindAll()
@@ -105,6 +108,12 @@ class MainActivity : ComponentActivity() {
             render(null)
         }, mainExecutor)
     }
+
+    private fun selectorFor(front: Boolean) =
+        if (front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
+
+    // The camera the stored views were taken with: Switch camera changes useFront before the new bind clears them.
+    private var boundFront = false
 
     // Camera2CameraInfo is deprecated in CameraX 1.7 for extension properties not yet in the artifacts used here.
     @Suppress("DEPRECATION")
@@ -124,9 +133,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun saveScan() {
+        if (saving || !ScanView.complete(store.done())) return  // Start over may have emptied it since the last frame
         saving = true
         render()
-        val camera = if (useFront) Constants.CAMERA_FRONT else Constants.CAMERA_BACK
+        val camera = if (boundFront) Constants.CAMERA_FRONT else Constants.CAMERA_BACK
         val captures = store.all()
         thread {
             val uri = runCatching { ScanSaver.save(this, camera, captures) }.getOrNull()

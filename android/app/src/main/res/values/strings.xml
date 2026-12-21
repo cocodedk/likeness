@@ -7,7 +7,6 @@
     <string name="do_done">All done, thank you</string>
     <string name="do_camera">Camera needed</string>
     <string name="hint_no_face">Fit the whole face in the oval</string>
-    <string name="hint_hold">Hold still</string>
     <string name="hint_more">Keep turning, slowly</string>
     <string name="hint_back">Turn slowly back to the middle</string>
     <string name="hint_other_way">Turn the other way, please</string>

@@ -1,7 +1,7 @@
 """Run MediaPipe Face Landmarker on images; prints {image path: [[x, y, z], ...] or null} as JSON.
 
 Runs in the repo's .venv (mediapipe does not live in Blender's Python):
-    .venv/bin/python -m likeness.detect IMAGE...    (from blender/)
+    ../.venv/bin/python -m likeness.detect IMAGE...    (from blender/)
 Fetches the model into models/ on first use.
 """
 
@@ -18,7 +18,9 @@ from likeness.constants import MODEL_PATH, MODEL_URL
 def landmarker():
     if not MODEL_PATH.exists():
         MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+        partial = MODEL_PATH.with_name(MODEL_PATH.name + ".part")  # a broken download never passes for the model
+        urllib.request.urlretrieve(MODEL_URL, partial)
+        partial.replace(MODEL_PATH)
     options = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=str(MODEL_PATH)))
     return vision.FaceLandmarker.create_from_options(options)
 

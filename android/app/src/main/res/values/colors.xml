@@ -3,7 +3,6 @@
     <!-- One colour per moment, on the oval and the hint. -->
     <color name="state_no_face">#FFFF5252</color>
     <color name="state_turning">#FFFFD600</color>
-    <color name="state_taking">#FF00E676</color>
     <color name="done_fill">#FF00E676</color>
     <color name="on_done">#FF000000</color>
     <color name="scrim">#59000000</color>

@@ -1,3 +1,4 @@
+import java.io.File
 import java.net.URI
 
 plugins {
@@ -16,9 +17,12 @@ val downloadFaceModel by tasks.registering {
     onlyIf { !faceModelFile.exists() }
     doLast {
         faceModelFile.parentFile.mkdirs()
+        // Fetched beside the asset and moved in whole, so a broken download never passes for the model.
+        val partial = File(faceModelFile.path + ".part")
         URI(faceModelUrl).toURL().openStream().use { input ->
-            faceModelFile.outputStream().use { input.copyTo(it) }
+            partial.outputStream().use { input.copyTo(it) }
         }
+        check(partial.renameTo(faceModelFile)) { "could not move $partial into place" }
     }
 }
 tasks.named("preBuild") { dependsOn(downloadFaceModel) }

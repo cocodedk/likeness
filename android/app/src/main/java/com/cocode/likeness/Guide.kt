@@ -1,7 +1,7 @@
 package com.cocode.likeness
 
 /** The colour of the moment, painted on the screen edge, the oval and the hint so it reads at a glance. */
-enum class Tone { NO_FACE, TURNING, TAKING }
+enum class Tone { NO_FACE, TURNING }
 
 /** How a progress chip looks: still to take, the one asked for now, or taken. */
 enum class ChipLook { TODO, NEXT, DONE }
@@ -26,7 +26,7 @@ data class Guide(
                 target == null -> R.string.do_done
                 else -> instructionFor(target)
             }
-            return Guide(target, instruction, hint(target, yaw, denied), tone(done, yaw), arrow(target, yaw, front))
+            return Guide(target, instruction, hint(target, yaw, denied), tone(yaw), arrow(target, yaw, front))
         }
 
         /** The camera's screen direction: +1 when a left-cheek turn moves the nose to the screen's right. */
@@ -42,17 +42,14 @@ data class Guide(
             denied -> R.string.camera_denied
             target == null -> R.string.hint_done
             yaw == null -> R.string.hint_no_face
-            yaw in target.band -> R.string.hint_hold
             target == ScanView.FRONT -> R.string.hint_back
             yaw * Math.signum(target.band.start) < -Constants.FRONT_MAX_YAW -> R.string.hint_other_way
             else -> R.string.hint_more
         }
 
-        private fun tone(done: Set<ScanView>, yaw: Float?): Tone = when {
-            yaw == null -> Tone.NO_FACE
-            ScanView.forYaw(yaw)?.let { it !in done } == true -> Tone.TAKING
-            else -> Tone.TURNING
-        }
+        // A view is taken on the frame its turn is first seen, so no frame shows one still to take: the buzz and
+        // the flash tell it instead.
+        private fun tone(yaw: Float?): Tone = if (yaw == null) Tone.NO_FACE else Tone.TURNING
 
         private fun arrow(target: ScanView?, yaw: Float?, front: Boolean): Int {
             if (target == null || yaw == null) return 0

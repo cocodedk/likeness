@@ -28,7 +28,6 @@ class ScanScreen(private val activity: Activity) {
             when (guide.tone) {
                 Tone.NO_FACE -> R.color.state_no_face
                 Tone.TURNING -> R.color.state_turning
-                Tone.TAKING -> R.color.state_taking
             },
         )
         instruction.setText(guide.instruction)

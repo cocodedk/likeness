@@ -56,23 +56,37 @@ def openness(view, eye):
         return view.landmarks[mark, :2] * (view.width, view.height)
     corners, gaps = EYELIDS[eye]
     width = np.linalg.norm(at(corners[0]) - at(corners[1]))
-    return np.mean([np.linalg.norm(at(upper) - at(lower)) for upper, lower in gaps]) / width
+    gap = np.mean([np.linalg.norm(at(upper) - at(lower)) for upper, lower in gaps])
+    return gap / width if width > 0 else 0.0
 
 
 def blinks(scan_):
     """Per eye, how far the front photo's lids are lowered against the other photos': 0 as open as there, 1 shut."""
     front = scan_.views[FRONT_VIEW]
     others = [view for name, view in scan_.views.items() if name != FRONT_VIEW]
-    return {eye: float(np.clip(1 - openness(front, eye) / np.median([openness(v, eye) for v in others]), 0, 1))
-            for eye in EYELIDS}
+    def lowered(eye):
+        usual = np.median([openness(v, eye) for v in others])
+        amount = 1 - openness(front, eye) / usual if usual > 0 else 0.0
+        return float(np.clip(amount, 0, 1)) if np.isfinite(amount) else 0.0
+    return {eye: lowered(eye) for eye in EYELIDS}
 
 
 def render_head(head, fitted, view, scale, blink):
     """The textured head and its eyes, seen as the photo saw the face, at scale times the photo's size, the lids
     lowered as blink says (eye -> 0..1)."""
     from bl_ext.blender_org.mpfb.services import TargetService
-    lids = [TargetService.load_target(head, TargetService.target_full_path(BLINK_TARGET.format(eye=eye)),
-                                      weight=amount) for eye, amount in blink.items()]
+    lids = []
+    try:
+        for eye, amount in blink.items():
+            lids.append(TargetService.load_target(head, TargetService.target_full_path(BLINK_TARGET.format(eye=eye)),
+                                                  weight=amount))
+        return render_scene(head, fitted, view, scale)
+    finally:
+        for key in lids:  # the head keeps no expression, also when the render fails
+            head.shape_key_remove(key)
+
+
+def render_scene(head, fitted, view, scale):
     camera_obj = map_render.stage(head)
     calm_eyes()
     scene = bpy.context.scene
@@ -87,10 +101,7 @@ def render_head(head, fitted, view, scale, blink):
         path = Path(folder) / "head.png"
         scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
-        picture = scan.read_image(path)
-    for key in lids:  # the head keeps no expression
-        head.shape_key_remove(key)
-    return picture
+        return scan.read_image(path)
 
 
 def head_box(view):
@@ -111,6 +122,8 @@ def side_by_side(built, out_png_path):
     head = render_head(built.head, built.fit.cameras[FRONT_VIEW], view, scale, blinks(built.scan))
     photo = np.minimum(view.image * views.gains(built.scan)[FRONT_VIEW], 1.0)  # at the texture's exposure
     photo = pixels.resize(photo, head.shape[1], head.shape[0])
+    short = [(0, max(0, RENDER_HEIGHT - size)) for size in head.shape[:2]] + [(0, 0)]
+    head, photo = np.pad(head, short, constant_values=RENDER_FILL[0]), np.pad(photo, short)  # a small photo
     height, width = head.shape[:2]
     left = int(np.clip(round(corner[0] * scale), 0, width - RENDER_HEIGHT))
     top = int(np.clip(round(corner[1] * scale), 0, height - RENDER_HEIGHT))

@@ -53,7 +53,10 @@ def read_view(folder, name, entry):
     pose = np.array(entry["pose"], float)
     if landmarks.shape != (LANDMARK_COUNT, XYZ) or pose.shape != (POSE_SIZE, POSE_SIZE):
         raise ValueError(f"view {name}: landmarks {landmarks.shape}, pose {pose.shape}")
-    image = read_image(folder / entry["image"])
+    picture = (folder / entry["image"]).resolve()
+    if not picture.is_relative_to(folder.resolve()):
+        raise ValueError(f"view {name}: its picture {entry['image']!r} lies outside the scan")
+    image = read_image(picture)
     if image.shape[:2] != (entry["height"], entry["width"]):
         raise ValueError(f"view {name}: image is {image.shape[:2]}, scan.json says "
                          f"{(entry['height'], entry['width'])}")

@@ -61,6 +61,10 @@ def dress(head, face_png):
 def build(scan_path, name, out_dir, macro=None):
     """The face is fitted on top of macro's body settings, so a comic character built on the same macro dict and
     then name.json's weights gets the scanned face."""
+    if not name or Path(name).name != name or name in (".", ".."):
+        raise ValueError(f"the head's name must be a plain file name, not {name!r}")
+    if name in bpy.data.objects:  # Blender would save the new head as name.001
+        raise ValueError(f"this Blender file already holds an object named {name!r}: pick another name")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     scan = scans.load(scan_path)

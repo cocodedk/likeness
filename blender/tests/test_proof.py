@@ -16,6 +16,7 @@ import synthetic
 import proof
 from likeness import judge, mesh, pixels, pose_check, scan
 from likeness.constants import (
+    JEV_SCRIPT,
     COMPARISON_PNG,
     EXPLODED_DISTANCE,
     JEV_IMAGE_REF,
@@ -79,6 +80,9 @@ def test_the_proof_renders_scores_and_poses_a_synthetic_scan():
 
 
 def test_jev_accepts_the_question_and_the_picture():
+    if not JEV_SCRIPT.exists():  # the jev-decisions client is not bundled (README, Proof)
+        print(f"skipped: no Jev client at {JEV_SCRIPT}")
+        return
     with tempfile.TemporaryDirectory() as folder:
         request, image = Path(folder) / "request.json", Path(folder) / "picture.png"
         request.write_text(json.dumps(judge.request()))

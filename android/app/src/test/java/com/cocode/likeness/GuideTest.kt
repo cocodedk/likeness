@@ -24,7 +24,6 @@ class GuideTest {
     @Test fun eachHint() {
         assertEquals(R.string.hint_no_face, Guide.of(none, null, true).hint)
         assertEquals(R.string.hint_back, Guide.of(none, 15f, true).hint)
-        assertEquals(R.string.hint_hold, Guide.of(front, 50f, true).hint)
         assertEquals(R.string.hint_more, Guide.of(front, 30f, true).hint)
         assertEquals(R.string.hint_other_way, Guide.of(front, -20f, true).hint)
         assertEquals(R.string.hint_more, Guide.of(frontLeft, -5f, true).hint)
@@ -37,9 +36,8 @@ class GuideTest {
         assertEquals(R.string.camera_denied, guide.hint)
     }
 
-    @Test fun toneShowsWhetherAViewIsBeingTaken() {
+    @Test fun toneShowsWhetherAFaceIsSeen() {
         assertEquals(Tone.NO_FACE, Guide.of(none, null, true).tone)
-        assertEquals(Tone.TAKING, Guide.of(front, 30f, true).tone)
         assertEquals(Tone.TURNING, Guide.of(front, 15f, true).tone)
         assertEquals(Tone.TURNING, Guide.of(front, 0f, true).tone)
     }

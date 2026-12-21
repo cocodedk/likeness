@@ -14,12 +14,13 @@ Needs Blender 5.3 with the MPFB2 extension (`bl_ext.blender_org.mpfb`). A scan i
   its `comic/blender/likeness/<Name>.json` and adds it to the character's `DETAILS`; it uses its own flat skin
   inks, so `face.png` is not used there.
 - **Add-on panel:** link `blender/likeness` into Blender's add-ons folder
-  (`ln -s "$PWD/blender/likeness" ~/.config/blender/5.3/scripts/addons/likeness`), enable "Likeness: face from scan",
+  (`mkdir -p ~/.config/blender/5.3/scripts/addons && ln -s "$PWD/blender/likeness" ~/.config/blender/5.3/scripts/addons/likeness`), enable "Likeness: face from scan",
   then in the 3D view sidebar (N) open the Likeness tab, "Face from scan": pick the scan, name the head, press Build.
   The head appears in the scene and its files go to `~/likeness-data/heads/<name>/`.
 - **Proof:** `blender --background --python-exit-code 1 --python blender/proof.py -- scan.zip ...` builds each scan,
   renders the head beside the front photo, asks the decision model (`~perplexity/pplx-decider-latest`, through OpenRouter, so it needs
-  `OPENROUTER_API_KEY`) whether they match and records the score, then poses the head in the default pose and three
+  `OPENROUTER_API_KEY` and the owner's jev-decisions client at `~/.claude/skills/jev-decisions/scripts/jev.py`,
+  which is not bundled; without it the proof cannot ask and its test skips that check) whether they match and records the score, then poses the head in the default pose and three
   of the comic's expressions. Output goes to `~/likeness-data/proof/<scan>/`. The comparison picture, a real face,
   is sent to OpenRouter for the question: it is the one picture that leaves the machine, so run the proof only on
   people who agreed to that.
