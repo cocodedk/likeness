@@ -1,0 +1,20 @@
+{
+  "skillOverrides": {
+    "customer-words": "on",
+    "oc-review": "on",
+    "agent-box": "on",
+    "pi-review": "on",
+    "rlh": "on",
+    "jev-decisions": "on",
+    "blast-install": "on",
+    "memory-vault": "on",
+    "zjm-rag": "on",
+    "remember": "on",
+    "vaults-setup": "on",
+    "done-to-merged": "on",
+    "android-setup": "on",
+    "github-setup": "on",
+    "fdroid-release": "on",
+    "project-skill-trim": "off"
+  }
+}
