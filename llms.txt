@@ -1,0 +1,21 @@
+# Likeness
+
+> An Android face scanner (Kotlin, CameraX, MediaPipe Face Landmarker) plus a Blender add-on that turns the scan
+> into an MPFB (MakeHuman) head with the face's targets fitted and its skin baked from the photos.
+
+## Overview
+The app guides a person through a front and two side views, takes the photos by itself and saves one zip (photos,
+478 landmarks per photo, camera pose and intrinsics). It has no internet permission. The Blender add-on (Blender 5.3,
+MPFB2) fits MPFB's face targets to the landmarks by least squares, keeping MPFB's topology, rig and expressions.
+
+## Key files
+- `docs/scan-format.md`: the zip contract between the phone and Blender
+- `android/app/`: the app; `android/gradle.properties` holds the version
+- `blender/likeness/`: the add-on (fit, bake, build); `blender/cli.py`, `blender/proof.py`
+- `scripts/suite.sh`, `scripts/merge.sh`: the merge gate
+
+## Links
+- GitHub: https://github.com/cocodedk/likeness
+- Releases: https://github.com/cocodedk/likeness/releases
+- Website: https://likeness.cocode.dk/
+- Built by: [Cocode](https://cocode.dk)

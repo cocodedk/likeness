@@ -1,5 +1,35 @@
-# likeness
-Android face scanner that turns a person into an MPFB head for Blender
+# Likeness
+
+An Android face scanner that turns a person into an MPFB (MakeHuman) head for Blender. The app has no internet
+permission: the photos stay on the phone until you save and share the scan yourself.
+
+## Website
+- [English](https://likeness.cocode.dk/)
+- [فارسی (Persian)](https://likeness.cocode.dk/fa/)
+- [Privacy policy](https://likeness.cocode.dk/privacy/)
+
+## Features
+- **Hands-free scan:** look at the camera, then turn to each cheek; it takes the photos by itself and buzzes for each.
+- **One file out:** **Save scan** writes one zip to Downloads and opens the share sheet.
+- **A real MPFB head:** the Blender add-on fits MPFB's own targets, so the rig and expressions keep working.
+
+## Download
+[**Download Likeness.apk**](https://github.com/cocodedk/likeness/releases/latest/download/Likeness.apk)
+
+Minimum Android version: **Android 10 (API 29)**
+
+## Build from source
+Prerequisites: Android SDK, JDK 17+. The Gradle project is in `android/`.
+
+```bash
+git clone https://github.com/cocodedk/likeness.git
+cd likeness/android
+./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew buildSmoke           # debug build, unit tests and lint (what CI runs)
+```
+
+A signed release needs `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` set, then
+`./gradlew assembleRelease`. The version lives only in `android/gradle.properties`.
 
 ## Blender side
 
@@ -27,3 +57,6 @@ Needs Blender 5.3 with the MPFB2 extension (`bl_ext.blender_org.mpfb`). A scan i
 - **Tests:** `blender --background --factory-startup --python-exit-code 1 --python blender/tests/test_<name>.py` for
   `fit`, `scan`, `bake`, `build` and `proof`. The landmark map needs a Python 3.12 venv with MediaPipe, see
   `blender/likeness/detect.py`; the tests do not.
+
+## License
+MITNC-1.0 (`LICENSE`) | © 2026 [Cocode](https://cocode.dk) | Created by [Babak Bandpey](https://linkedin.com/in/babakbandpey)
