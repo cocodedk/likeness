@@ -29,5 +29,7 @@ Likeness itself is licensed MITNC-1.0 (see `LICENSE`). It uses the following wor
   copied from the same author's Unjudgeable comic (`comic/blender/mz_faces.py` and `people.py`).
 - **Jev decisions client** (`~/.claude/skills/jev-decisions/scripts/jev.py`), run by `blender/proof.py` from the
   author's own skills folder; not bundled.
+- **Vazirmatn** (`website/fonts/`, from `@fontsource-variable/vazirmatn` 5.3.0): the Persian pages' font, SIL Open
+  Font License 1.1 (`website/fonts/OFL.txt`).
 
 Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0

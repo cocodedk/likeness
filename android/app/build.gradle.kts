@@ -5,6 +5,19 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// gradle.properties is the only place the version is set. The release workflow and F-Droid's checkupdates both
+// read these same two lines at each tag. (Not named versionName/versionCode: defaultConfig's own would shadow them.)
+val appVersionName: String = providers.gradleProperty("VERSION_NAME").get()
+val appVersionCode: Int = providers.gradleProperty("VERSION_CODE").get().toInt()
+
+val signingKeystorePath = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+val signingKeystorePassword = System.getenv("KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
+val signingKeyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() }
+val signingKeyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+val signingKeystoreFile = signingKeystorePath?.let { rootProject.file(it).absoluteFile }?.takeIf { it.isFile }
+val hasSigningConfig = signingKeystoreFile != null && signingKeystorePassword != null &&
+    signingKeyAlias != null && signingKeyPassword != null
+
 // MediaPipe Face Landmarker model (Apache 2.0), fetched into assets at build time, never committed.
 val faceModelAsset = "face_landmarker.task"
 val faceModelUrl =
@@ -36,12 +49,35 @@ android {
         // 29: MediaStore.Downloads, so saving needs no storage permission.
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
         buildConfigField("String", "FACE_MODEL_ASSET", "\"$faceModelAsset\"")
     }
     buildFeatures {
         buildConfig = true
+    }
+    if (hasSigningConfig) {
+        signingConfigs {
+            create("release") {
+                storeFile = signingKeystoreFile!!
+                storePassword = signingKeystorePassword
+                keyAlias = signingKeyAlias
+                keyPassword = signingKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (hasSigningConfig) signingConfig = signingConfigs.getByName("release")
+        }
+    }
+    // Otherwise AGP adds a Google-encrypted dependency list to the APK signing block, which F-Droid rejects.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

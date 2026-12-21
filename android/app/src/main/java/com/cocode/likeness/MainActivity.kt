@@ -11,7 +11,9 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraInfo
+import androidx.camera.camera2.interop.ExperimentalCamera2Interop
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -117,6 +119,7 @@ class MainActivity : ComponentActivity() {
 
     // Camera2CameraInfo is deprecated in CameraX 1.7 for extension properties not yet in the artifacts used here.
     @Suppress("DEPRECATION")
+    @OptIn(ExperimentalCamera2Interop::class)
     private fun lensOf(info: CameraInfo): Lens? {
         val camera2 = Camera2CameraInfo.from(info)
         val focal = camera2.getCameraCharacteristic(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull()
