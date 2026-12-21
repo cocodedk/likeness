@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Likeness" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/done_fill</item>
+        <item name="colorOnPrimary">@color/on_done</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <!-- Text over the camera picture: a soft shadow keeps it readable on any background. -->
+    <style name="Overlay">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:shadowColor">@color/shadow</item>
+        <item name="android:shadowRadius">6</item>
+    </style>
+
+    <!-- Progress chips; their outline and fill are set in code from how far the scan is. -->
+    <style name="Chip">
+        <item name="android:layout_width">96dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

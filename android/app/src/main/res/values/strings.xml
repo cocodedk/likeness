@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Likeness Scanner</string>
+    <string name="do_front">Look straight at the camera</string>
+    <string name="do_left">Turn to show the left cheek</string>
+    <string name="do_right">Turn to show the right cheek</string>
+    <string name="do_done">All done, thank you</string>
+    <string name="do_camera">Camera needed</string>
+    <string name="hint_no_face">Fit the whole face in the oval</string>
+    <string name="hint_more">Keep turning, slowly</string>
+    <string name="hint_back">Turn slowly back to the middle</string>
+    <string name="hint_other_way">Turn the other way, please</string>
+    <string name="hint_done">Tap Save scan to keep it</string>
+    <string name="arrow_right">→</string>
+    <string name="arrow_left">←</string>
+    <string name="chip_front">Front</string>
+    <string name="chip_left">Left</string>
+    <string name="chip_right">Right</string>
+    <string name="chip_done">✓ %1$s</string>
+    <string name="switch_camera">Switch camera</string>
+    <string name="reset">Start over</string>
+    <string name="save">Save scan</string>
+    <string name="saving">Saving…</string>
+    <string name="saved">Scan saved to Downloads.</string>
+    <string name="save_failed">The scan could not be saved.</string>
+    <string name="share_title">Share scan</string>
+    <string name="camera_denied">The scanner needs the camera to work. Allow camera access for Likeness Scanner in the phone\'s Settings.</string>
+</resources>
