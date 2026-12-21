@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- SEO keywords:
+     primary:   android face scanner
+     secondary: face scan to blender, mpfb head from photos, makehuman face scan
+     intent:    transactional
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Free Android face scanner for Blender heads · Likeness</title>
+  <meta name="description" content="Likeness is a free, open-source Android face scanner. Turn your head, it takes the photos, and a Blender add-on makes an MPFB head from the scan."/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#f6f5f1"/>
+  <link rel="canonical" href="https://likeness.cocode.dk/"/>
+  <link rel="alternate" hreflang="en" href="https://likeness.cocode.dk/"/>
+  <link rel="alternate" hreflang="fa" href="https://likeness.cocode.dk/fa/"/>
+  <link rel="alternate" hreflang="x-default" href="https://likeness.cocode.dk/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Likeness"/>
+  <meta property="og:title" content="Likeness: scan a face with your phone, get a Blender head"/>
+  <meta property="og:description" content="Look at the camera, turn left, turn right. The app takes the photos by itself, and a Blender add-on turns the scan into an MPFB head. Free and open source."/>
+  <meta property="og:url" content="https://likeness.cocode.dk/"/>
+  <meta property="og:image" content="https://likeness.cocode.dk/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Likeness: an oval face guide with the three scan steps Front, Left and Right."/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="fa_IR"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Likeness: scan a face with your phone, get a Blender head"/>
+  <meta name="twitter:description" content="Look at the camera, turn left, turn right. The app takes the photos by itself, and a Blender add-on turns the scan into an MPFB head. Free and open source."/>
+  <meta name="twitter:image" content="https://likeness.cocode.dk/og.png"/>
+  <meta name="twitter:image:alt" content="Likeness: an oval face guide with the three scan steps Front, Left and Right."/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <script type="module" src="/webmcp.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Likeness",
+    "description": "A free, open-source Android app that scans a face with the phone camera and saves the photos with MediaPipe face landmarks in one zip; a Blender add-on turns the zip into an MPFB (MakeHuman) head.",
+    "url": "https://likeness.cocode.dk/",
+    "downloadUrl": "https://github.com/cocodedk/likeness/releases/latest/download/Likeness.apk",
+    "operatingSystem": "Android 10 or newer",
+    "applicationCategory": "MultimediaApplication",
+    "license": "https://github.com/cocodedk/likeness/blob/main/LICENSE",
+    "codeRepository": "https://github.com/cocodedk/likeness",
+    "inLanguage": ["en", "fa"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Babak Bandpey",
+      "url": "https://cocode.dk",
+      "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="/" aria-label="Likeness home">
+      <img src="/favicon.svg" width="28" height="28" alt=""/>Likeness
+    </a>
+    <nav aria-label="Language"><a href="/fa/" class="lang-switch" lang="fa" hreflang="fa">فارسی</a></nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Free and open source · Android</p>
+        <h1>An Android face scanner that turns you into a Blender head</h1>
+        <p class="lede">Look at the camera, then turn your head left and right. Likeness takes the photos by itself.
+          A Blender add-on then builds a head from the scan.</p>
+        <div class="actions" id="get">
+          <a class="btn btn-primary" data-link="apk" href="https://github.com/cocodedk/likeness/releases/latest/download/Likeness.apk">Download the APK</a>
+          <a class="btn btn-ghost" data-link="source" href="https://github.com/cocodedk/likeness">See the source on GitHub</a>
+        </div>
+        <p class="note"><span data-requires>Needs Android 10 or newer.</span> The first release is not out yet.</p>
+      </div>
+      <div class="frame">
+        <svg viewBox="0 0 320 400" role="img" aria-labelledby="frame-title">
+          <title id="frame-title">The scanner's oval face guide with three steps: Front, Left and Right.</title>
+          <rect x="1" y="1" width="318" height="398" rx="28" fill="#ffffff" stroke="#e2e0da" stroke-width="2"/>
+          <ellipse cx="160" cy="170" rx="88" ry="116" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="10 8"/>
+          <g font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+            <rect x="24" y="324" width="80" height="40" rx="20" fill="#0f766e"/>
+            <text x="64" y="349" fill="#ffffff">✓ Front</text>
+            <rect x="120" y="324" width="80" height="40" rx="20" fill="#0f766e"/>
+            <text x="160" y="349" fill="#ffffff">✓ Left</text>
+            <rect x="216" y="324" width="80" height="40" rx="20" fill="none" stroke="#0f766e" stroke-width="2"/>
+            <text x="256" y="349" fill="#0f766e">Right</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How a scan works</h2>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><div><h3>Look straight at the camera</h3>
+          <p>Fit your whole face in the oval.</p></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><h3>Turn left, then right</h3>
+          <p>Turn slowly to show your left cheek, then your right. The app takes each photo by itself and buzzes. A long buzz means it is done.</p></div></li>
+        <li><span class="n" aria-hidden="true">3</span><div><h3>Tap “Save scan”</h3>
+          <p>The app writes one zip file to the phone's Downloads folder and opens the share sheet, so you choose where it goes.</p></div></li>
+      </ol>
+      <p class="after">Want to try again? Tap “Start over”. “Switch camera” changes which camera the app uses.</p>
+    </section>
+
+    <section id="tips" aria-labelledby="tips-h">
+      <h2 id="tips-h">Tips for a good scan</h2>
+      <ul class="plain">
+        <li>Use bright, even light. Face a window.</li>
+        <li>Hold the phone level with your face.</li>
+        <li>Take your glasses off.</li>
+      </ul>
+    </section>
+
+    <section id="blender" aria-labelledby="blender-h">
+      <h2 id="blender-h">From the scan to a head in Blender</h2>
+      <ul class="cards">
+        <li><h3>What the zip holds</h3>
+          <p>The photos, 478 face points per photo from MediaPipe Face Landmarker, and the camera's angle.</p></li>
+        <li><h3>The “Face from scan” add-on</h3>
+          <p>It turns the zip into an MPFB (MakeHuman) head, with the skin baked from your photos. It needs Blender 5.3 with the MPFB2 extension.</p></li>
+        <li><h3>Ready to animate</h3>
+          <p>The head has the same topology as any MPFB head, so it keeps the rig and the expressions.</p></li>
+      </ul>
+      <p class="after">Likeness was built for the Blender cast of the comic “Unjudgeable”. The add-on is in the
+        <a href="https://github.com/cocodedk/likeness">same repository</a> as the app.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Your photos stay on your phone</h2>
+      <div class="callout">
+        <p>The app has no internet access, so it cannot send anything anywhere. No accounts, no analytics, no ads,
+          no tracking. Your photos leave the phone only when you save and share the zip yourself.</p>
+        <p><a href="/privacy/">Read the privacy policy</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="https://github.com/cocodedk/likeness">Source code</a></li>
+        <li><a href="https://github.com/cocodedk/likeness/blob/main/LICENSE">License: <span data-license>MITNC-1.0</span></a></li>
+      </ul>
+      <p>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p>
+    </div>
+  </footer>
+</body>
+</html>

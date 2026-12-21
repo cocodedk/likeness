@@ -1,0 +1,27 @@
+# Likeness
+
+> A free, open-source Android app (Android 10 or newer) that scans a face with the phone camera: look straight at the camera, then turn to show the left cheek, then the right. It takes the photos by itself and saves one zip with the photos, 478 MediaPipe Face Landmarker points per photo and the camera's angle. A Blender add-on in the same repository ("Face from scan", Blender 5.3 with the MPFB2 extension) turns the zip into an MPFB (MakeHuman) head. The app has no internet permission. License: MITNC-1.0. Source: https://github.com/cocodedk/likeness
+
+## WebMCP tools
+
+Every page of this site declares WebMCP tools with `document.modelContext.registerTool`, for agents in a browser that has WebMCP. Each tool takes no input and answers from the page's own text, so answers match what a visitor reads. Call `describe` first.
+
+- `describe` (every page): what the page is (home or privacy), its language, title, summary, headings and the tools it offers.
+- `get_download` (home pages): the APK download link, the source code link, the license and the Android version the app needs.
+- `list_steps` (home pages): the steps of a face scan in order, as {title, text}.
+- `list_tips` (home pages): the tips for taking a good scan.
+- `get_privacy_summary` (privacy pages): the privacy policy's points, the date it was last updated and the contact address.
+
+Pages with tools:
+
+- https://likeness.cocode.dk/ (English home): describe, get_download, list_steps, list_tips
+- https://likeness.cocode.dk/fa/ (Persian home): describe, get_download, list_steps, list_tips
+- https://likeness.cocode.dk/privacy/ (English privacy policy): describe, get_privacy_summary
+- https://likeness.cocode.dk/fa/privacy/ (Persian privacy policy): describe, get_privacy_summary
+
+## Pages
+
+- [Home, English](https://likeness.cocode.dk/)
+- [Home, Persian](https://likeness.cocode.dk/fa/)
+- [Privacy policy, English](https://likeness.cocode.dk/privacy/)
+- [Privacy policy, Persian](https://likeness.cocode.dk/fa/privacy/)
