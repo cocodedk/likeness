@@ -20,7 +20,7 @@ Run this once after cloning:
     git config push.autoSetupRemote true
 
 ## Build and test
-    cd android && ./gradlew buildSmoke   # debug APK, unit tests, lint (what CI runs)
+    (cd android && ./gradlew buildSmoke)  # debug APK, unit tests, lint (what CI runs)
     ./scripts/suite.sh                   # the merge gate: Android unit tests and every Blender test
 
 ## Branches and pull requests

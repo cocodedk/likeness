@@ -43,7 +43,7 @@ fi
 echo ""
 printf "Keystore password: "
 stty -echo 2>/dev/null || true
-read -r KSPASS
+IFS= read -r KSPASS
 restore_tty
 case "$KSPASS" in
   *'"'*)
@@ -55,7 +55,7 @@ echo ""
 
 printf "Key password (Enter = same as keystore password): "
 stty -echo 2>/dev/null || true
-read -r KEYPASS
+IFS= read -r KEYPASS
 restore_tty
 case "$KEYPASS" in
   *'"'*)
@@ -69,8 +69,13 @@ echo ""
 
 # ── Verify ───────────────────────────────────────────────────────────────────
 echo "Verifying keystore..."
-keytool -list -keystore "$KEYSTORE" -alias "$ALIAS" \
-    -storepass "$KSPASS" -keypass "$KEYPASS" >/dev/null 2>&1 || {
+# Signing a scratch jar opens the private key, so a wrong key password fails here (keytool -list never opens it).
+PROBE=$(mktemp -d)
+printf x > "$PROBE/f" && (cd "$PROBE" && jar cf probe.jar f) &&
+    jarsigner -keystore "$KEYSTORE" -storepass "$KSPASS" -keypass "$KEYPASS" "$PROBE/probe.jar" "$ALIAS" \
+    >/dev/null 2>&1 && KEY_OK=1 || KEY_OK=0
+rm -rf "$PROBE"
+[ "$KEY_OK" = 1 ] || {
     echo ""
     echo "ERROR: Wrong password or alias. Nothing was uploaded."
     exit 1

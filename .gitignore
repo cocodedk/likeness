@@ -8,5 +8,6 @@ __pycache__/
 
 # Signing
 release.keystore
+*.keystore
 *.jks
 *.apk
