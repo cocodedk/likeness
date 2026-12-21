@@ -13,6 +13,7 @@ from likeness import fit, mesh, pixels, texels, views
 from likeness.constants import (
     CHEEK_LANDMARKS,
     CHEEK_RADIUS,
+    CHIN_LANDMARK,
     FEATHER_PASSES,
     FEATHER_TEXELS,
     FULL_COVERAGE,
@@ -58,9 +59,12 @@ def bake(scan, head_obj, fit_result, out_png_path):
     surface = texels.surface(head_obj, TEXTURE_SIZE)
     total = np.zeros((TEXTURE_SIZE, TEXTURE_SIZE, RGB + 1), np.float32)
     gains = views.gains(scan)
+    marks, verts = fit.landmark_map()
+    chin = mesh.vertices(head_obj)[verts[list(marks).index(CHIN_LANDMARK)], 2]
+    above = surface.points[:, 2] >= chin
     for name, view in scan.views.items():
         camera = fit_result.cameras[name]
-        weight = views.weights(view, camera, surface)
+        weight = views.weights(view, camera, surface) * above
         layer = np.zeros((TEXTURE_SIZE * TEXTURE_SIZE, RGB + 1), np.float32)
         layer[surface.flat, :RGB] = views.colours(view, camera, surface.points) * gains[name] * weight[:, None]
         layer[surface.flat, RGB] = weight

@@ -101,6 +101,9 @@ FULL_COVERAGE = 0.25
 # MediaPipe's cheeks.
 CHEEK_LANDMARKS = (123, 352, 187, 411, 205, 425, 50, 280)
 CHEEK_RADIUS = 0.02
+# No photo paints the head below this landmark's vertex (MediaPipe's chin): there the photos show collar and beard
+# shadow, and the neck takes the skin colour.
+CHIN_LANDMARK = 152
 UV_EDGE = 1e-6
 # Total weight under this counts as none.
 NO_WEIGHT = 1e-9
